@@ -1,0 +1,47 @@
+use EngCall.Character.Random;
+use LinkedListNode;
+
+Main {
+    var stringTableTest = "string table test!";
+    var someNumber = dw 32;
+    var someString = "Hello, World!";
+    var loopString = "Loop!";
+    var dangerousConstant = dw 0xffffffff;
+
+    var n = Random.FloatRange(-0.5f, 0.5f);
+
+    var num = 0;
+    if n < 0 {
+        num = 1;
+    }
+    else {
+        num = 2;
+    }
+
+    var head = LinkedListNode.New(10);
+    head.Free;
+
+    ArrayDemo;
+}
+
+
+ArrayDemo {
+    dw[3] fixedArray = [1, 2, 3]; // carrys no metadata
+    ArrayDemoFunc1(&fixedArray);
+
+    var arr = [dw 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // typeof arr: dw[10]
+    dw[] dynamicArr = arr; // dw[n] can be coerced to dw[], adds metadata. dw[] is implicitly a pointer to the first element of the array.
+    SumDynamic(arr, 10);
+}
+
+dw SumFixed3(dw[3]* arr) {
+    return arr[0] + arr[1] + arr[2];
+}
+
+dw SumDynamic(dw[] arr) {
+    dw ret = 0;
+    for var i = 0; i < len(arr); i++ {
+        ret += arr[i];
+    }
+    return ret;
+}

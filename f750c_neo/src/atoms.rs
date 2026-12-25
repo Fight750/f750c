@@ -1,0 +1,1 @@
+pub const ATOM_WHITESPACE: char = ' ';

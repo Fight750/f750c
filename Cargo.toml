@@ -1,5 +1,6 @@
 [workspace]
 members = [
     "f750c",
-    "f750c_cli"
+    "f750c_cli",
+    "f750c_neo",
 ]

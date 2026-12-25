@@ -1,0 +1,31 @@
+struct LinkedListNode {
+    sdw value;
+    This*? next;
+
+    static New(sdw value) {
+        var size = sizeof(This);
+        var rawPtr = malloc(size);
+        if rawPtr == null {
+            panic "Failed to allocate memory for LinkedListNode";
+        }
+
+        var node = This* rawPtr;
+        node.value = value;
+        node.next = null;
+
+        return node;
+    }
+
+    Free {
+        if next == null {
+            return;
+        }
+
+        free(qw next);
+        var nextNode = next.next;
+        while nextNode != null {
+            nextNode = nextNode.next;
+            free(qw nextNode);
+        }
+    }
+}
