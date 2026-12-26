@@ -1,0 +1,19 @@
+StringDemo {
+    str* foo = "hello, world!"; // string slice
+    string* heapString = stralloc(foo); // heap-allocated string
+    string* emptyString = stralloc("");
+
+    var length = GetStringLen(heapString); // string* can be coerced to str*
+    var charAt = GetCharAt(heapString, length - 1);
+
+    free(heapString);
+    free(emptyString);
+}
+
+qw GetStringLen(str* s) {
+    return len(s);
+}
+
+char GetCharAt(str* s, qw index) {
+    return s[index];
+}

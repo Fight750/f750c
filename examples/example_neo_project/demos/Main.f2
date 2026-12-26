@@ -1,0 +1,30 @@
+123
+123.4
+0x123
+1234f
+1234d
+use @EngCall.Character.Random;
+use LinkedListNode;
+
+Main {
+    var stringTableTest = "string table test!";
+    var someNumber = dw 32;
+    var someString = "Hello, World!";
+    var loopString = "Loop!";
+    var dangerousConstant = dw 0xffffffff;
+
+    var n = Random.FloatRange(-0.5f, 0.5f);
+
+    var num = 0;
+    if n < 0 {
+        num = 1;
+    }
+    else {
+        num = 2;
+    }
+
+    var head = LinkedListNode.New(10);
+    head.Free;
+
+    ArrayDemo;
+}

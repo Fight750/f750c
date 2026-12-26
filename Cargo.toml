@@ -1,5 +1,5 @@
 [workspace]
-members = [
+members = ["f750build",
     "f750c",
     "f750c_cli",
     "f750c_neo",

@@ -1,0 +1,14 @@
+struct ExampleStruct {
+    sdw num;
+    qw addr;
+    dw[10] arr;
+
+    static This new {
+        This ret;
+        ret.num = 0;
+        ret.addr = 0;
+        ret.arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        return ret;
+    }
+}
